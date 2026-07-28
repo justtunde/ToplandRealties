@@ -93,11 +93,8 @@ export default function About() {
                 in Nigeria to match the world's finest.
               </p>
               <p>
-                What began as a boutique agency in Ikoyi, Lagos has grown into
-                Nigeria's most trusted name in premium properties. Over 15
-                years, we've helped over 1,200 discerning clients find their
-                perfect homes across Lagos, Abuja, and emerging luxury markets
-                nationwide.
+                Topland Realties Limited is a Real Estate company in Nigeria that offers various services across the Real Estate Sector. Our services range from: Real Estate Development, Agency, and Property Management etc.
+                We're a brand trusted by many, as we've proven ourselves to be a reliable Real Estate Enterprise through our work for both individual and institutional clients.
               </p>
               <p>
                 Our success is built on an unwavering commitment to quality,

@@ -1,0 +1,133 @@
+.testimonials {
+  background: var(--color-off-white);
+}
+
+.testimonials__carousel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.testimonials__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-navy);
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+
+.testimonials__arrow:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+  transform: scale(1.05);
+}
+
+.testimonials__track {
+  flex: 1;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+}
+
+.testimonials__slide {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.testimonials__quote-icon {
+  color: var(--color-gold);
+  opacity: 0.3;
+  margin-bottom: var(--space-4);
+}
+
+.testimonials__stars {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-gold);
+  margin-bottom: var(--space-6);
+}
+
+.testimonials__text {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-style: italic;
+  color: var(--color-navy);
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+}
+
+.testimonials__author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.testimonials__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 3px solid var(--color-gold);
+}
+
+.testimonials__name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-navy);
+  font-size: var(--text-base);
+}
+
+.testimonials__role {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-gray-500);
+}
+
+/* Dots */
+.testimonials__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+}
+
+.testimonials__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-300);
+  border: none;
+  padding: 0;
+  transition: all var(--transition-base);
+}
+
+.testimonials__dot--active {
+  background: var(--color-gold);
+  width: 28px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .testimonials__arrow {
+    display: none;
+  }
+
+  .testimonials__text {
+    font-size: var(--text-lg);
+  }
+
+  .testimonials__track {
+    min-height: 260px;
+  }
+}

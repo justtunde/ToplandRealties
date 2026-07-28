@@ -1,0 +1,89 @@
+.about-preview {
+  background-color: var(--color-white);
+}
+
+.about-preview__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.about-preview__subtitle {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  margin-bottom: var(--space-2);
+}
+
+.about-preview__text h2 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-4);
+  color: var(--color-navy);
+}
+
+.about-preview__text p {
+  color: var(--color-gray-600);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+.about-preview__text .btn {
+  margin-top: var(--space-4);
+}
+
+.about-preview__images {
+  position: relative;
+}
+
+.about-preview__img-main {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.about-preview__experience-badge {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border-bottom: 4px solid var(--color-gold);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-lg);
+}
+
+.about-preview__experience-badge .years {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  color: var(--color-gold);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-preview__experience-badge .text {
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  color: var(--color-gray-300);
+}
+
+@media (max-width: 1024px) {
+  .about-preview__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .about-preview__experience-badge {
+    bottom: -10px;
+    left: 10px;
+  }
+}

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
-import { locations } from "../data/properties";
+import { fetchTaxonomies } from "../services";
 import "./SearchBar.css";
 
 export default function SearchBar() {
@@ -10,6 +10,11 @@ export default function SearchBar() {
   const [type, setType] = useState("");
   const [status, setStatus] = useState("");
   const [size, setSize] = useState("");
+  const [taxonomies, setTaxonomies] = useState({ locations: [], propertyTypes: [], propertyStatuses: [], propertySizes: [] });
+
+  useEffect(() => {
+    fetchTaxonomies().then(setTaxonomies);
+  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -31,7 +36,7 @@ export default function SearchBar() {
           aria-label="Where"
         >
           <option value="">Where</option>
-          {locations.map((loc) => (
+          {taxonomies.locations.map((loc) => (
             <option key={loc} value={loc}>
               {loc}
             </option>
@@ -49,10 +54,9 @@ export default function SearchBar() {
           aria-label="Type"
         >
           <option value="">Type</option>
-          <option value="house">House</option>
-          <option value="apartment">Apartment</option>
-          <option value="land">Land</option>
-          <option value="commercial">Commercial</option>
+          {taxonomies.propertyTypes.map((t) => (
+            <option key={t} value={t.toLowerCase()}>{t}</option>
+          ))}
         </select>
       </div>
 
@@ -66,8 +70,9 @@ export default function SearchBar() {
           aria-label="Status"
         >
           <option value="">Status</option>
-          <option value="for-sale">For Sale</option>
-          <option value="for-rent">For Rent</option>
+          {taxonomies.propertyStatuses.map((s) => (
+            <option key={s} value={s.toLowerCase().replace(" ", "-")}>{s}</option>
+          ))}
         </select>
       </div>
 
@@ -81,11 +86,9 @@ export default function SearchBar() {
           aria-label="Size"
         >
           <option value="">Size</option>
-          <option value="1">1+ Beds</option>
-          <option value="2">2+ Beds</option>
-          <option value="3">3+ Beds</option>
-          <option value="4">4+ Beds</option>
-          <option value="5">5+ Beds</option>
+          {taxonomies.propertySizes.map((sz, i) => (
+            <option key={sz} value={i + 1}>{sz}</option>
+          ))}
         </select>
       </div>
 

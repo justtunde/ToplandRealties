@@ -1,16 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SlidersHorizontal, X, ChevronDown, ChevronUp } from "lucide-react";
-import { locations, propertyTypes } from "../data/properties";
+import { fetchTaxonomies } from "../services";
 import "./FilterSidebar.css";
 
 export default function FilterSidebar({ filters, onFilterChange, onReset }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [taxonomies, setTaxonomies] = useState({ locations: [], propertyTypes: [] });
   const [openSections, setOpenSections] = useState({
     location: true,
     price: true,
     bedrooms: true,
     type: true,
   });
+
+  useEffect(() => {
+    fetchTaxonomies().then(setTaxonomies);
+  }, []);
 
   const toggleSection = (section) => {
     setOpenSections((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -51,7 +56,7 @@ export default function FilterSidebar({ filters, onFilterChange, onReset }) {
         </button>
         {openSections.location && (
           <div className="filter-section__body">
-            {locations.map((loc) => (
+            {taxonomies.locations.map((loc) => (
               <label key={loc} className="filter-checkbox">
                 <input
                   type="checkbox"
@@ -153,7 +158,7 @@ export default function FilterSidebar({ filters, onFilterChange, onReset }) {
               className="filter-select"
             >
               <option value="">All Types</option>
-              {propertyTypes.map((t) => (
+              {taxonomies.propertyTypes.map((t) => (
                 <option key={t} value={t}>
                   {t}
                 </option>

@@ -1,5 +1,7 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Target, Eye, Heart, Award, Users, Building2 } from "lucide-react";
+import { fetchStats, fetchAgents } from "../services";
 import "./About.css";
 
 const values = [
@@ -20,30 +22,15 @@ const values = [
   },
 ];
 
-const team = [
-  {
-    name: "Chijioke Adeyemi",
-    role: "Founder & CEO",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
-  },
-  {
-    name: "Amara Okafor",
-    role: "Head of Sales",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
-  },
-  {
-    name: "Emeka Nwosu",
-    role: "Property Analyst",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
-  },
-  {
-    name: "Zainab Ibrahim",
-    role: "Client Relations",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
-  },
-];
-
 export default function About() {
+  const [stats, setStats] = useState([]);
+  const [team, setTeam] = useState([]);
+
+  useEffect(() => {
+    fetchStats().then(setStats);
+    fetchAgents().then(setTeam);
+  }, []);
+
   return (
     <main className="about-page">
       {/* Header */}
@@ -102,18 +89,14 @@ export default function About() {
               </p>
 
               <div className="about-story__stats">
-                <div>
-                  <strong>15+</strong>
-                  <span>Years</span>
-                </div>
-                <div>
-                  <strong>1,200+</strong>
-                  <span>Clients Served</span>
-                </div>
-                <div>
-                  <strong>₦50B+</strong>
-                  <span>In Transactions</span>
-                </div>
+                {stats.length > 0 ? stats.map((stat) => (
+                  <div key={stat.id}>
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                )) : (
+                  <p>Loading stats...</p>
+                )}
               </div>
             </motion.div>
           </div>
@@ -211,7 +194,7 @@ export default function About() {
                 transition={{ delay: i * 0.1 }}
               >
                 <div className="about-team__image">
-                  <img src={member.image} alt={member.name} />
+                  <img src={member.avatar} alt={member.name} />
                 </div>
                 <h4>{member.name}</h4>
                 <span>{member.role}</span>

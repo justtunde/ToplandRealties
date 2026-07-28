@@ -1,24 +1,37 @@
 import { useState, useEffect } from "react";
 import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { testimonials } from "../data/properties";
+import { fetchTestimonials } from "../services";
 import "./Testimonials.css";
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0);
+  const [testimonials, setTestimonials] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    fetchTestimonials().then((data) => {
+      setTestimonials(data);
+      setLoading(false);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (testimonials.length === 0) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % testimonials.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, []);
+  }, [testimonials]);
 
   const goTo = (index) => setCurrent(index);
   const prev = () =>
     setCurrent((c) => (c === 0 ? testimonials.length - 1 : c - 1));
   const next = () =>
     setCurrent((c) => (c + 1) % testimonials.length);
+
+  if (loading) return <section className="testimonials section"><div className="container"><p>Loading testimonials...</p></div></section>;
+  if (testimonials.length === 0) return null;
 
   return (
     <section className="testimonials section">
@@ -53,20 +66,20 @@ export default function Testimonials() {
                   ))}
                 </div>
                 <blockquote className="testimonials__text">
-                  "{testimonials[current].quote}"
+                  "{testimonials[current]?.quote}"
                 </blockquote>
                 <div className="testimonials__author">
                   <img
-                    src={testimonials[current].avatar}
-                    alt={testimonials[current].name}
+                    src={testimonials[current]?.avatar}
+                    alt={testimonials[current]?.name}
                     className="testimonials__avatar"
                   />
                   <div>
                     <strong className="testimonials__name">
-                      {testimonials[current].name}
+                      {testimonials[current]?.name}
                     </strong>
                     <span className="testimonials__role">
-                      {testimonials[current].role}
+                      {testimonials[current]?.role}
                     </span>
                   </div>
                 </div>

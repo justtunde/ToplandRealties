@@ -344,3 +344,50 @@ export const formatPrice = (price) => {
     .format(price)
     .replace("NGN", "₦");
 };
+
+export const propertyStatuses = ["For Sale", "For Rent"];
+export const propertySizes = ["1+ Beds", "2+ Beds", "3+ Beds", "4+ Beds", "5+ Beds"];
+
+export const companyStats = [
+  { id: "stat-1", label: "Years", value: "5+" },
+  { id: "stat-2", label: "Clients Served", value: "70+" },
+  { id: "stat-3", label: "In Transactions", value: "₦50B+" }
+];
+
+export const blogPosts = [
+  {
+    id: "post-1",
+    title: "The Future of Luxury Real Estate in Nigeria",
+    excerpt: "Discover the emerging trends shaping the premium property market across major Nigerian cities in 2026.",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    date: "2026-07-20",
+    author: "Topland Insights"
+  },
+  {
+    id: "post-2",
+    title: "Top 5 Neighborhoods for Real Estate Investment",
+    excerpt: "An in-depth analysis of high-yield locations that promise excellent returns for property investors.",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+    date: "2026-07-15",
+    author: "Topland Insights"
+  }
+];
+
+export const agents = [
+  {
+    id: "agent-1",
+    name: "Adaeze Okoro",
+    phone: "+234 801 234 5678",
+    email: "adaeze@toplandrealties.com",
+    role: "Senior Partner",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80"
+  },
+  {
+    id: "agent-2",
+    name: "Chukwudi Emeka",
+    phone: "+234 802 345 6789",
+    email: "chukwudi@toplandrealties.com",
+    role: "Luxury Property Consultant",
+    avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80"
+  }
+];

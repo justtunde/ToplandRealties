@@ -1,22 +1,26 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
+import { subscribeNewsletter } from "../services";
 import "./Newsletter.css";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle, loading, success
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
     
     setStatus("loading");
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      await subscribeNewsletter(email);
       setStatus("success");
       setEmail("");
-    }, 1500);
+    } catch (error) {
+      console.error("Failed to subscribe:", error);
+      setStatus("idle");
+    }
   };
 
   return (

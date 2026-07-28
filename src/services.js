@@ -1,9 +1,11 @@
 // ============================================================
-// FIRESTORE SERVICE FUNCTIONS — ToplandRealties
+// SERVICE FUNCTIONS — ToplandRealties
 // ============================================================
 // These functions fetch data from Firestore when Firebase is configured.
 // When Firebase is NOT configured (placeholder keys), they fall back
 // to the local placeholder data so the site works out of the box.
+//
+// TODO: Backend Developer - Replace mock fallbacks with real API calls.
 // ============================================================
 
 import {
@@ -17,7 +19,21 @@ import {
   orderBy,
 } from "firebase/firestore";
 import { db, isFirebaseConfigured } from "./firebase";
-import { properties as placeholderProperties } from "./data/properties";
+import {
+  properties as placeholderProperties,
+  companyStats,
+  testimonials,
+  blogPosts,
+  agents,
+  locations,
+  propertyTypes,
+  propertyStatuses,
+  propertySizes,
+} from "./data/properties";
+
+// ============================================================
+// PROPERTY SERVICES
+// ============================================================
 
 /**
  * Fetch all properties from Firestore, or fall back to placeholder data.
@@ -67,6 +83,10 @@ export async function fetchPropertyById(id) {
   }
 }
 
+// ============================================================
+// INQUIRY / CONTACT SERVICES
+// ============================================================
+
 /**
  * Submit a contact/inquiry form to the Firestore "inquiries" collection.
  * @param {Object} data - { name, email, phone, message, propertyId?, propertyTitle? }
@@ -90,4 +110,73 @@ export async function submitInquiry(data) {
     console.error("Error submitting inquiry:", error);
     return false;
   }
+}
+
+// ============================================================
+// STATS / CMS SERVICES
+// ============================================================
+
+/**
+ * Fetch company statistics for the About page.
+ * TODO: Replace with fetch('/api/stats') or a Firestore/CMS query.
+ */
+export async function fetchStats() {
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  return companyStats;
+}
+
+/**
+ * Fetch testimonials/reviews.
+ * TODO: Replace with fetch('/api/testimonials') or a Firestore/CMS query.
+ */
+export async function fetchTestimonials() {
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  return testimonials;
+}
+
+/**
+ * Fetch blog posts for the Blog section.
+ * TODO: Replace with fetch('/api/blog') or a Firestore/CMS query.
+ */
+export async function fetchBlogPosts() {
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  return blogPosts;
+}
+
+/**
+ * Fetch agents/team members.
+ * TODO: Replace with fetch('/api/agents') or a Firestore/CMS query.
+ */
+export async function fetchAgents() {
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  return agents;
+}
+
+/**
+ * Fetch search taxonomy options (locations, types, statuses, sizes).
+ * TODO: Replace with fetch('/api/taxonomies') or a Firestore/CMS query.
+ */
+export async function fetchTaxonomies() {
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  return {
+    locations,
+    propertyTypes,
+    propertyStatuses,
+    propertySizes,
+  };
+}
+
+// ============================================================
+// NEWSLETTER SERVICE
+// ============================================================
+
+/**
+ * Submit a newsletter subscription email.
+ * @param {string} email
+ * TODO: Replace with a POST to '/api/newsletter' or Mailchimp/ConvertKit integration.
+ */
+export async function subscribeNewsletter(email) {
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  console.log("Subscribed to newsletter (demo mode):", email);
+  return true;
 }

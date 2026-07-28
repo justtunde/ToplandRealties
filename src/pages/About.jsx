@@ -97,9 +97,8 @@ export default function About() {
                 We're a brand trusted by many, as we've proven ourselves to be a reliable Real Estate Enterprise through our work for both individual and institutional clients.
               </p>
               <p>
-                Our success is built on an unwavering commitment to quality,
-                transparency, and personalized service. We don't just sell
-                properties — we curate lifestyles.
+                Founded in 2020, Topland has a proven track record of excellence in the Nigerian Real Estate market.
+                We have helped many Nigerians own their dream homes and apartments without any hassles. We believe in our founding principles, which revolves around “Trust and Integrity”.
               </p>
 
               <div className="about-story__stats">

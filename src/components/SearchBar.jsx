@@ -1,35 +1,36 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, MapPin, DollarSign } from "lucide-react";
+import { Search } from "lucide-react";
 import { locations } from "../data/properties";
 import "./SearchBar.css";
 
 export default function SearchBar() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("");
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
+  const [type, setType] = useState("");
+  const [status, setStatus] = useState("");
+  const [size, setSize] = useState("");
 
   const handleSearch = (e) => {
     e.preventDefault();
     const params = new URLSearchParams();
     if (location) params.set("location", location);
-    if (minPrice) params.set("minPrice", minPrice);
-    if (maxPrice) params.set("maxPrice", maxPrice);
+    if (type) params.set("type", type);
+    if (status) params.set("status", status);
+    if (size) params.set("size", size);
     navigate(`/listings?${params.toString()}`);
   };
 
   return (
     <form className="search-bar" onSubmit={handleSearch}>
       <div className="search-bar__field">
-        <MapPin size={18} className="search-bar__icon" />
         <select
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           className="search-bar__select"
-          aria-label="Select location"
+          aria-label="Where"
         >
-          <option value="">All Locations</option>
+          <option value="">Where</option>
           {locations.map((loc) => (
             <option key={loc} value={loc}>
               {loc}
@@ -41,38 +42,50 @@ export default function SearchBar() {
       <div className="search-bar__divider" />
 
       <div className="search-bar__field">
-        <DollarSign size={18} className="search-bar__icon" />
         <select
-          value={minPrice}
-          onChange={(e) => setMinPrice(e.target.value)}
+          value={type}
+          onChange={(e) => setType(e.target.value)}
           className="search-bar__select"
-          aria-label="Minimum price"
+          aria-label="Type"
         >
-          <option value="">Min Price</option>
-          <option value="50000000">₦50M</option>
-          <option value="100000000">₦100M</option>
-          <option value="200000000">₦200M</option>
-          <option value="300000000">₦300M</option>
-          <option value="500000000">₦500M</option>
+          <option value="">Type</option>
+          <option value="house">House</option>
+          <option value="apartment">Apartment</option>
+          <option value="land">Land</option>
+          <option value="commercial">Commercial</option>
         </select>
       </div>
 
       <div className="search-bar__divider" />
 
       <div className="search-bar__field">
-        <DollarSign size={18} className="search-bar__icon" />
         <select
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(e.target.value)}
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
           className="search-bar__select"
-          aria-label="Maximum price"
+          aria-label="Status"
         >
-          <option value="">Max Price</option>
-          <option value="100000000">₦100M</option>
-          <option value="200000000">₦200M</option>
-          <option value="300000000">₦300M</option>
-          <option value="500000000">₦500M</option>
-          <option value="1000000000">₦1B</option>
+          <option value="">Status</option>
+          <option value="for-sale">For Sale</option>
+          <option value="for-rent">For Rent</option>
+        </select>
+      </div>
+
+      <div className="search-bar__divider" />
+
+      <div className="search-bar__field">
+        <select
+          value={size}
+          onChange={(e) => setSize(e.target.value)}
+          className="search-bar__select"
+          aria-label="Size"
+        >
+          <option value="">Size</option>
+          <option value="1">1+ Beds</option>
+          <option value="2">2+ Beds</option>
+          <option value="3">3+ Beds</option>
+          <option value="4">4+ Beds</option>
+          <option value="5">5+ Beds</option>
         </select>
       </div>
 

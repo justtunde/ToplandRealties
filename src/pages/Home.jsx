@@ -6,7 +6,6 @@ import {
   Building2,
   Users,
   Award,
-  TrendingUp,
   Shield,
   Gem,
   Headphones,
@@ -22,16 +21,9 @@ import { fetchAllProperties } from "../services";
 import "./Home.css";
 
 const stats = [
-  { icon: Building2, value: 500, suffix: "+", label: "Properties Sold" },
-  { icon: Users, value: 1200, suffix: "+", label: "Happy Clients" },
-  { icon: Award, value: 15, suffix: "+", label: "Years Experience" },
-  {
-    icon: TrendingUp,
-    value: 50,
-    prefix: "₦",
-    suffix: "B+",
-    label: "Property Value",
-  },
+  { icon: Building2, value: 100, suffix: "+", label: "Properties Sold" },
+  { icon: Users, value: 70, suffix: "+", label: "Happy Clients" },
+  { icon: Award, value: 5, suffix: "+", label: "Years Experience" },
 ];
 
 const features = [

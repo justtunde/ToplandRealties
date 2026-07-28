@@ -349,9 +349,9 @@ export const propertyStatuses = ["For Sale", "For Rent"];
 export const propertySizes = ["1+ Beds", "2+ Beds", "3+ Beds", "4+ Beds", "5+ Beds"];
 
 export const companyStats = [
-  { id: "stat-1", label: "Years", value: "5+" },
-  { id: "stat-2", label: "Clients Served", value: "70+" },
-  { id: "stat-3", label: "In Transactions", value: "₦50B+" }
+  { id: "stat-1", label: "Properties Sold", value: "100+", numericValue: 100, suffix: "+" },
+  { id: "stat-2", label: "Clients Served", value: "70+", numericValue: 70, suffix: "+" },
+  { id: "stat-3", label: "Years of Experience", value: "5+", numericValue: 5, suffix: "+" },
 ];
 
 export const blogPosts = [

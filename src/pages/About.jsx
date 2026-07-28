@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Target, Eye, Heart, Award, Users, Building2 } from "lucide-react";
 import { fetchStats, fetchAgents } from "../services";
@@ -21,6 +21,49 @@ const values = [
     desc: "Your vision drives our search. We listen, understand, and deliver beyond expectations.",
   },
 ];
+
+function AnimatedCounter({ end, suffix = "", duration = 1800 }) {
+  const [displayValue, setDisplayValue] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const counterRef = useRef(null);
+
+  useEffect(() => {
+    const node = counterRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    let frameId;
+    const startTime = performance.now();
+    const step = (currentTime) => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(Math.round(end * easedProgress));
+      if (progress < 1) frameId = requestAnimationFrame(step);
+    };
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [duration, end, isVisible]);
+
+  return (
+    <span ref={counterRef}>
+      {displayValue.toLocaleString("en-US")}
+      {suffix}
+    </span>
+  );
+}
 
 export default function About() {
   const [stats, setStats] = useState([]);
@@ -91,7 +134,16 @@ export default function About() {
               <div className="about-story__stats">
                 {stats.length > 0 ? stats.map((stat) => (
                   <div key={stat.id}>
-                    <strong>{stat.value}</strong>
+                    <strong>
+                      {stat.numericValue != null ? (
+                        <AnimatedCounter
+                          end={stat.numericValue}
+                          suffix={stat.suffix || ""}
+                        />
+                      ) : (
+                        stat.value
+                      )}
+                    </strong>
                     <span>{stat.label}</span>
                   </div>
                 )) : (

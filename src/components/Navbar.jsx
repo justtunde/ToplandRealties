@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { createPortal } from "react-dom";
 import "./Navbar.css";
 
 const navLinks = [
@@ -34,7 +35,9 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isMobileOpen]);
 
   return (
@@ -81,69 +84,79 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <>
-            <motion.div
-              className="navbar__overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileOpen(false)}
-            />
-            <motion.div
-              className="navbar__mobile"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "tween", duration: 0.3 }}
-            >
-              <div className="navbar__mobile-header">
-                <Link to="/" className="navbar__brand">
-                  <span className="navbar__brand-top">Topland</span>
-                  <span className="navbar__brand-bot">Realties</span>
-                </Link>
-                <button
-                  className="navbar__toggle"
+      {/* Mobile Drawer (rendered into document.body to avoid stacking/context issues) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {isMobileOpen && (
+              <>
+                <motion.div
+                  className="navbar__overlay"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   onClick={() => setIsMobileOpen(false)}
-                  aria-label="Close menu"
+                />
+                <motion.div
+                  className="navbar__mobile"
+                  initial={{ x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "100%" }}
+                  transition={{ type: "tween", duration: 0.3 }}
                 >
-                  <X size={24} />
-                </button>
-              </div>
-              <ul className="navbar__mobile-links">
-                {navLinks.map((link, i) => (
-                  <motion.li
-                    key={link.path}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                  >
-                    <Link
-                      to={link.path}
-                      className={`navbar__mobile-link ${
-                        location.pathname === link.path ? "navbar__mobile-link--active" : ""
-                      }`}
-                    >
-                      {link.label}
+                  <div className="navbar__mobile-header">
+                    <Link to="/" className="navbar__brand">
+                      <span className="navbar__brand-top">Topland</span>
+                      <span className="navbar__brand-bot">Realties</span>
                     </Link>
-                  </motion.li>
-                ))}
-              </ul>
-              <div className="navbar__mobile-footer">
-                <a href="tel:+2348012345678" className="navbar__phone">
-                  <Phone size={16} />
-                  <span>+234 801 234 5678</span>
-                </a>
-                <Link to="/listings" className="btn btn-primary btn-lg" style={{ width: "100%" }}>
-                  View Properties
-                </Link>
-              </div>
-            </motion.div>
-          </>
+                    <button
+                      className="navbar__toggle"
+                      onClick={() => setIsMobileOpen(false)}
+                      aria-label="Close menu"
+                    >
+                      <X size={24} />
+                    </button>
+                  </div>
+                  <ul className="navbar__mobile-links">
+                    {navLinks.map((link, i) => (
+                      <motion.li
+                        key={link.path}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.1 }}
+                      >
+                        <Link
+                          to={link.path}
+                          className={`navbar__mobile-link ${
+                            location.pathname === link.path
+                              ? "navbar__mobile-link--active"
+                              : ""
+                          }`}
+                        >
+                          {link.label}
+                        </Link>
+                      </motion.li>
+                    ))}
+                  </ul>
+                  <div className="navbar__mobile-footer">
+                    <a href="tel:+2348012345678" className="navbar__phone">
+                      <Phone size={16} />
+                      <span>+234 801 234 5678</span>
+                    </a>
+                    <Link
+                      to="/listings"
+                      className="btn btn-primary btn-lg"
+                      style={{ width: "100%" }}
+                    >
+                      View Properties
+                    </Link>
+                  </div>
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </nav>
   );
 }

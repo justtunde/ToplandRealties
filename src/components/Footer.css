@@ -3,6 +3,14 @@
   color: var(--color-gray-300);
 }
 
+/* Provide consistent horizontal breathing room on small screens */
+@media (max-width: 640px) {
+  .footer .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
 .footer__top {
   padding: var(--space-16) 0 var(--space-12);
 }

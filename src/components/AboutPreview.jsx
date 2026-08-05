@@ -47,7 +47,7 @@ export default function AboutPreview() {
               className="about-preview__img-main"
             />
             <div className="about-preview__experience-badge">
-              <span className="years">15+</span>
+              <span className="years">5+</span>
               <span className="text">Years of<br/>Experience</span>
             </div>
           </motion.div>

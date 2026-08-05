@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 100000; /* ensure navbar is above other content */
   height: var(--navbar-height);
   transition: all var(--transition-slow);
   background: transparent;
@@ -124,8 +124,8 @@
 .navbar__overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 998;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100001; /* render above page content */
 }
 
 /* Mobile Drawer */
@@ -136,8 +136,10 @@
   bottom: 0;
   width: 320px;
   max-width: 85vw;
-  background: var(--color-navy);
-  z-index: 999;
+  background: var(
+    --color-navy
+  ); /* solid background so content beneath doesn't bleed through */
+  z-index: 100002; /* ensure the mobile drawer sits above the overlay and all content */
   display: flex;
   flex-direction: column;
   padding: var(--space-6);

@@ -9,7 +9,7 @@ export const properties = [
     size: 850,
     type: "Mansion",
     description:
-      "An extraordinary 6-bedroom mansion nestled in the heart of Ikoyi. This architectural masterpiece features soaring double-height ceilings, Italian marble flooring throughout, a private cinema room, and a stunning infinity pool overlooking the Lagos Lagoon. The gourmet kitchen is fitted with top-of-the-line Gaggenau appliances, while the master suite boasts a spa-worthy bathroom with a freestanding tub and rainfall shower. Every detail has been meticulously designed to offer the pinnacle of luxury living.",
+    "An extraordinary 6-bedroom mansion nestled in the heart of Ikoyi. This architectural masterpiece features soaring double-height ceilings, Italian marble flooring throughout, a private cinema room, and a stunning infinity pool overlooking the Lagos Lagoon. The gourmet kitchen is fitted with top-of-the-line Gaggenau appliances, while the master suite boasts a spa-worthy bathroom with a freestanding tub and rainfall shower. Every detail has been meticulously designed to offer the pinnacle of luxury living.",
     amenities: [
       "Swimming Pool",
       "Home Cinema",

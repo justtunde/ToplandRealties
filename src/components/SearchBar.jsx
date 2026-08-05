@@ -77,7 +77,7 @@ export default function SearchBar() {
       </div>
 
       <div className="search-bar__divider" />
-
+      
       <div className="search-bar__field">
         <select
           value={size}

@@ -1,3 +1,5 @@
 {
-  "name": "toplandrealties"
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

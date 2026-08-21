@@ -112,26 +112,6 @@ export default function Navbar() {
                   exit={{ x: "100%" }}
                   transition={{ type: "tween", duration: 0.3 }}
                 >
-                  <div className="navbar__mobile-header">
-                    <Link
-                      to="/"
-                      className="navbar__brand navbar__brand--logo"
-                      aria-label="Topland Realties home"
-                    >
-                      <img
-                        src={logo}
-                        alt="Topland Realties Limited"
-                        className="navbar__brand-logo"
-                      />
-                    </Link>
-                    <button
-                      className="navbar__toggle"
-                      onClick={() => setIsMobileOpen(false)}
-                      aria-label="Close menu"
-                    >
-                      <X size={24} />
-                    </button>
-                  </div>
                   <ul className="navbar__mobile-links">
                     {navLinks.map((link, i) => (
                       <motion.li

@@ -33,12 +33,15 @@
 .navbar__brand--logo {
   height: 64px;
   display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: visible;
 }
 
 .navbar__brand-logo {
   display: block;
-  width: auto;
-  max-width: 230px;
+  width: min(230px, 42vw);
+  max-width: none;
   height: 64px;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(15, 35, 71, 0.18));
@@ -141,13 +144,6 @@
   padding: var(--space-6);
 }
 
-.navbar__mobile-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-10);
-}
-
 .navbar__mobile-links {
   display: flex;
   flex-direction: column;
@@ -189,5 +185,11 @@
   }
   .navbar__toggle {
     display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__brand-logo {
+    width: min(200px, 48vw);
   }
 }

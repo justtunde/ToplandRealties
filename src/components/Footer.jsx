@@ -5,8 +5,6 @@ import {
   Mail,
   Globe,
   MessageSquare,
-  Share2,
-  Hash,
   ChevronRight,
 } from "lucide-react";
 import "./Footer.css";
@@ -26,10 +24,12 @@ const propertyLinks = [
 ];
 
 const socialLinks = [
-  { icon: Globe, href: "#", label: "Website" },
-  { icon: Hash, href: "#", label: "Twitter" },
-  { icon: MessageSquare, href: "#", label: "Instagram" },
-  { icon: Share2, href: "#", label: "LinkedIn" },
+  { icon: Globe, href: "https://topland.com.ng/", label: "Website" },
+  {
+    icon: MessageSquare,
+    href: "https://wa.me/2348114431525",
+    label: "WhatsApp",
+  },
 ];
 
 export default function Footer() {
@@ -123,7 +123,10 @@ export default function Footer() {
 
       <div className="footer__bottom">
         <div className="container footer__bottom-inner">
-          <p>&copy; {new Date().getFullYear()} ToplandRealties. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} ToplandRealties. All rights
+            reserved.
+          </p>
           <div className="footer__bottom-links">
             <a href="#">Privacy Policy</a>
             <a href="#">Terms of Service</a>

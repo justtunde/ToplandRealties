@@ -1,0 +1,29 @@
+<svg width="420" height="180" viewBox="0 0 420 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topland Realties Limited">
+  <rect width="420" height="180" fill="transparent"/>
+  <g transform="translate(0,10)">
+    <path d="M20 70L62 29L105 70V118H20V70Z" fill="#D9362B"/>
+    <path d="M53 32L90 32L130 70H92L53 32Z" fill="#F7D485"/>
+    <path d="M32 70H90V118H32V70Z" fill="#F3F6FB"/>
+    <path d="M95 70H134V118H95V70Z" fill="#E5EDFA"/>
+    <path d="M71 82H98V118H71V82Z" fill="#C9D7ED"/>
+    <path d="M40 94H52V118H40V94Z" fill="#C9D7ED"/>
+    <path d="M108 94H120V118H108V94Z" fill="#C9D7ED"/>
+    <path d="M48 52H80V60H48V52Z" fill="#F7D485"/>
+    <path d="M120 42L140 60H102L120 42Z" fill="#D9362B"/>
+    <path d="M95 34L116 15L135 34H95Z" fill="#0F2347"/>
+    <path d="M132 70L176 25L220 70V118H132V70Z" fill="#D9362B"/>
+    <path d="M160 35H192L223 70H168L160 35Z" fill="#F7D485"/>
+    <path d="M146 70H168V118H146V70Z" fill="#F3F6FB"/>
+    <path d="M169 70H192V118H169V70Z" fill="#E5EDFA"/>
+    <path d="M192 70H215V118H192V70Z" fill="#F3F6FB"/>
+    <path d="M186 85H205V118H186V85Z" fill="#C9D7ED"/>
+    <path d="M152 93H163V118H152V93Z" fill="#C9D7ED"/>
+    <path d="M198 93H209V118H198V93Z" fill="#C9D7ED"/>
+  </g>
+  <g transform="translate(245,24)">
+    <text x="0" y="32" fill="#D9362B" font-size="36" font-weight="700" font-family="Georgia, 'Times New Roman', serif" letter-spacing="1.5">TOPLAND</text>
+    <text x="5" y="78" fill="#0F2347" font-size="18" font-weight="700" font-family="Verdana, Arial, sans-serif" letter-spacing="7">REALTIES</text>
+    <rect x="9" y="92" width="140" height="4" fill="#D9A349"/>
+    <text x="0" y="118" fill="#D9A349" font-size="11" font-weight="700" font-family="Verdana, Arial, sans-serif" letter-spacing="5">LIMITED</text>
+  </g>
+</svg>

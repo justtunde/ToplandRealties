@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
+import logo from "../assets/topland-logo.svg";
 import "./Navbar.css";
 
 const navLinks = [
@@ -43,9 +44,16 @@ export default function Navbar() {
   return (
     <nav className={`navbar ${isScrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar__container container">
-        <Link to="/" className="navbar__brand">
-          <span className="navbar__brand-top">Topland</span>
-          <span className="navbar__brand-bot">Realties</span>
+        <Link
+          to="/"
+          className="navbar__brand navbar__brand--logo"
+          aria-label="Topland Realties home"
+        >
+          <img
+            src={logo}
+            alt="Topland Realties Limited"
+            className="navbar__brand-logo"
+          />
         </Link>
 
         {/* Desktop Links */}
@@ -105,9 +113,16 @@ export default function Navbar() {
                   transition={{ type: "tween", duration: 0.3 }}
                 >
                   <div className="navbar__mobile-header">
-                    <Link to="/" className="navbar__brand">
-                      <span className="navbar__brand-top">Topland</span>
-                      <span className="navbar__brand-bot">Realties</span>
+                    <Link
+                      to="/"
+                      className="navbar__brand navbar__brand--logo"
+                      aria-label="Topland Realties home"
+                    >
+                      <img
+                        src={logo}
+                        alt="Topland Realties Limited"
+                        className="navbar__brand-logo"
+                      />
                     </Link>
                     <button
                       className="navbar__toggle"

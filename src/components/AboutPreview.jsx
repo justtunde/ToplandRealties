@@ -5,7 +5,7 @@ import "./AboutPreview.css";
 
 export default function AboutPreview() {
   return (
-    <section className="about-preview section">
+    <section className="about-preview section" id="about-preview">
       <div className="container">
         <div className="about-preview__layout">
           <motion.div
@@ -17,17 +17,18 @@ export default function AboutPreview() {
           >
             <div className="gold-line" />
             <span className="about-preview__subtitle">Our Identity</span>
-            <h2>Founded in 2010, Topland Realties</h2>
+            <h2>Founded in 2020, Topland Realties</h2>
             <p>
-              We emerged from a simple yet ambitious vision: to elevate the
-              standard of luxury real estate in Nigeria to match the world's
-              finest. We have consistently delivered exceptional properties that
-              redefine upscale living.
+              Topland Realties Limited is a Real Estate Company with a proven
+              track record of excellence in the Nigerian Real Estate market. We
+              provide services across the various spectrum of the sector —
+              from Property Development and Agency to Property Management.
             </p>
             <p>
-              Our success is built on an unwavering commitment to quality,
-              transparency, and personalized service. We don't just sell
-              properties — we curate lifestyles for the discerning few.
+              We have helped many Nigerians own their dream homes and apartments
+              without any hassles, guided by our founding principle of
+              <em> Trust and Integrity </em>
+              in every deal we facilitate.
             </p>
             <Link to="/about" className="btn btn-outline">
               Learn More <ArrowRight size={16} />

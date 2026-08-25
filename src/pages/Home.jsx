@@ -134,32 +134,101 @@ export default function Home() {
         <div className="hero__content container">
           <motion.div
             className="hero__text"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial="hidden"
+            animate="show"
+            variants={{
+              hidden: {},
+              show: { transition: { staggerChildren: 0.14, delayChildren: 0.2 } },
+            }}
           >
-            <span className="hero__badge">Trust & Integrity</span>
-            <h1 className="hero__title">
+            <motion.span
+              className="hero__badge"
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+              }}
+            >
+              <Shield size={14} /> Trust &amp; Integrity
+            </motion.span>
+            <motion.h1
+              className="hero__title"
+              variants={{
+                hidden: { opacity: 0, y: 40 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+              }}
+            >
               Discover
               <br />
-              <span className="hero__title-gold">Extraordinary</span>
+              <span className="hero__title-gold shimmer-text">Extraordinary</span>
               <br />
               Living Spaces
-            </h1>
-            <p className="hero__subtitle">
+            </motion.h1>
+            <motion.p
+              className="hero__subtitle"
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.7 } },
+              }}
+            >
               Curating the finest properties across Lagos, Abuja, and beyond.
               Experience luxury living redefined.
-            </p>
+            </motion.p>
           </motion.div>
           <motion.div
+            className="hero__search"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
           >
             <SearchBar />
           </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.a
+          href="#about-preview"
+          className="hero__scroll"
+          aria-label="Scroll down"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+        >
+          <span className="hero__scroll-dot" />
+        </motion.a>
       </section>
+
+      {/* Location marquee strip */}
+      <div className="home-marquee" aria-hidden="true">
+        <div className="home-marquee__track">
+          {[
+            "Lekki",
+            "Ikoyi",
+            "Victoria Island",
+            "Ajah",
+            "Banana Island",
+            "Oniru",
+            "Parkview",
+            "Sangotedo",
+            "Ibeju Lekki",
+            "Ikotun",
+          ].concat([
+            "Lekki",
+            "Ikoyi",
+            "Victoria Island",
+            "Ajah",
+            "Banana Island",
+            "Oniru",
+            "Parkview",
+            "Sangotedo",
+            "Ibeju Lekki",
+            "Ikotun",
+          ]).map((loc, i) => (
+            <span key={i} className="home-marquee__item">
+              {loc} <span className="home-marquee__sep">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* About Preview / Our Identity */}
       <AboutPreview />

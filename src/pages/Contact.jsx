@@ -14,7 +14,7 @@ const offices = [
   {
     city: "Lagos (Branch)",
     address: " Suite 17, Jortmat plaza, Eleko Junction, Ibeju Lekki, Lagos",
-    phone: "+234 802 345 6789",
+    phone: "+234 803 691 2192",
     email: "info@topland.com.ng",
     hours: "Mon - Fri: 9:00 AM - 6:00 PM",
   },

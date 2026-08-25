@@ -85,8 +85,8 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <span className="about-page__badge">Our Story</span>
-            <h1>About ToplandRealties</h1>
-            <p>Redefining luxury real estate across Nigeria since 2010</p>
+            <h1>About Topland Realties</h1>
+            <p>Built on trust &amp; integrity since 2020</p>
           </motion.div>
         </div>
       </section>
@@ -118,17 +118,23 @@ export default function About() {
               <div className="gold-line" />
               <h2>Our Journey</h2>
               <p>
-                Founded in 2010, ToplandRealties emerged from a simple yet
-                ambitious vision: to elevate the standard of luxury real estate
-                in Nigeria to match the world's finest.
+                Founded in 2020, Topland Realties Limited is a Real Estate
+                Company with a proven track record of excellence in the Nigerian
+                Real Estate market. We provide services across the various
+                spectrum of the Real Estate sector, ranging from Property
+                Development, Agency, and Property Management.
               </p>
               <p>
-                Topland Realties Limited is a Real Estate company in Nigeria that offers various services across the Real Estate Sector. Our services range from: Real Estate Development, Agency, and Property Management etc.
-                We're a brand trusted by many, as we've proven ourselves to be a reliable Real Estate Enterprise through our work for both individual and institutional clients.
+                We have helped many Nigerians own their dream homes and
+                apartments without any hassles. We believe in our founding
+                principles, which revolve around
+                <em> Trust and Integrity </em>
+                — a brand trusted by individual and institutional clients alike.
               </p>
               <p>
-                Founded in 2020, Topland has a proven track record of excellence in the Nigerian Real Estate market.
-                We have helped many Nigerians own their dream homes and apartments without any hassles. We believe in our founding principles, which revolves around “Trust and Integrity”.
+                Whether you are acquiring, selling, leasing, or investing, our
+                team is committed to delivering a smooth, transparent, and
+                rewarding real estate experience every step of the way.
               </p>
 
               <div className="about-story__stats">

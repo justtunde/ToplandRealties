@@ -2,25 +2,29 @@
 
 /* --- CSS Custom Properties --- */
 :root {
-  /* Colors - subtly shifted toward Topland's live brand palette */
-  --color-navy: #0f2347;
-  --color-navy-light: #1d3557;
-  --color-navy-mid: #173055;
-  --color-gold: #d9a349;
-  --color-gold-light: #f0d69a;
-  --color-gold-dark: #b9812d;
+  /* ===== Premium palette — evolved from Topland's navy/gold brand =====
+     Recognizable but upgraded: deeper royal navy, champagne gold,
+     warm sophisticated neutrals, and refined working shades. */
+  --color-navy: #0a1730;
+  --color-navy-light: #132642;
+  --color-navy-mid: #0e1f3c;
+  --color-navy-deep: #060f23;
+  --color-gold: #c6a25a;
+  --color-gold-light: #ebd9a8;
+  --color-gold-dark: #a77f32;
   --color-white: #ffffff;
-  --color-off-white: #f8f6f1;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-overlay: rgba(10, 22, 40, 0.7);
-  --color-overlay-light: rgba(10, 22, 40, 0.4);
+  --color-off-white: #f7f4ee;
+  --color-ink: #1b1f27;
+  --color-gray-100: #f3f1ec;
+  --color-gray-200: #e7e3da;
+  --color-gray-300: #d4cfc3;
+  --color-gray-400: #a29d90;
+  --color-gray-500: #7a756a;
+  --color-gray-600: #555048;
+  --color-gray-700: #3a3630;
+  --color-gray-800: #26232c;
+  --color-overlay: rgba(6, 15, 35, 0.75);
+  --color-overlay-light: rgba(6, 15, 35, 0.42);
   --color-success: #10b981;
   --color-error: #ef4444;
 
@@ -63,23 +67,137 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px rgba(10, 16, 30, 0.06);
   --shadow-md:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    0 4px 6px -1px rgba(10, 16, 30, 0.08),
+    0 2px 4px -2px rgba(10, 16, 30, 0.08);
   --shadow-lg:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    0 12px 24px -4px rgba(10, 16, 30, 0.14),
+    0 6px 12px -6px rgba(10, 16, 30, 0.1);
   --shadow-xl:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-gold: 0 4px 14px rgba(201, 168, 76, 0.25);
+    0 24px 48px -8px rgba(6, 12, 28, 0.22),
+    0 10px 18px -8px rgba(6, 12, 28, 0.14);
+  --shadow-gold: 0 8px 24px rgba(198, 162, 90, 0.28);
+  --shadow-navy: 0 12px 30px rgba(6, 15, 35, 0.35);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(14px);
+
+  /* Gradients */
+  --grad-gold: linear-gradient(135deg, #ebd9a8 0%, #c6a25a 45%, #a77f32 100%);
+  --grad-navy: linear-gradient(160deg, #0e1f3c 0%, #0a1730 55%, #060f23 100%);
 
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
+  --transition-slow: 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Layout */
   --max-width: 1280px;
   --navbar-height: 80px;
+}
+
+/* ===== Reusable premium pieces ===== */
+
+/* Gold shimmer text (KokunutUI-style shimmer) */
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-gold-dark) 20%,
+    var(--color-gold-light) 42%,
+    var(--color-gold) 60%,
+    var(--color-gold-dark) 80%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-flow 3.2s linear infinite;
+}
+
+/* Glass panel */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+/* Gold gradient coin button */
+.btn-coin {
+  background: var(--grad-gold);
+  color: var(--color-navy);
+  background-clip: padding-box;
+  position: relative;
+  overflow: hidden;
+}
+.btn-coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.btn-coin:hover::after {
+  transform: translateX(120%);
+}
+.btn-coin:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ===== Keyframes (Rive-style micro-interactions, pure CSS) ===== */
+@keyframes shimmer-flow {
+  to {
+    background-position: -220% center;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(198, 162, 90, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(198, 162, 90, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 162, 90, 0);
+  }
+}
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* --- Global Reset --- */

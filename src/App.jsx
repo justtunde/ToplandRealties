@@ -1,19 +1,28 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { onAuthStateChanged } from "firebase/auth";
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import { Spinner } from "./components/LoadingSkeleton";
 
 import Home from "./pages/Home";
-import Listings from "./pages/Listings";
+import Listings from "./pages/Listings"; // Kept exactly as you had it, though you may want to remove the "?"
 import PropertyDetails from "./pages/PropertyDetails";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import { auth, isFirebaseConfigured } from "./firebase";
 import "./App.css";
+
+const pageTitles = {
+  "/": "Home",
+  "/listings": "Listings",
+  "/about": "About Us",
+  "/contact": "Contact",
+  "/admin": "Admin Dashboard",
+};
 
 function ProtectedAdminRoute() {
   const [user, setUser] = useState(null);
@@ -36,8 +45,8 @@ function ProtectedAdminRoute() {
 
   if (checking) {
     return (
-      <div style={{ padding: "120px 24px", textAlign: "center" }}>
-        Checking admin access…
+      <div style={{ minHeight: "70vh", display: "grid", placeItems: "center" }}>
+        <Spinner text="Checking admin access…" />
       </div>
     );
   }
@@ -50,6 +59,13 @@ function ProtectedAdminRoute() {
 }
 
 function App() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const base = pageTitles[location.pathname] || "Page";
+    document.title = `${base} · Topland Realties`;
+  }, [location.pathname]);
+
   return (
     <>
       <ScrollToTop />
